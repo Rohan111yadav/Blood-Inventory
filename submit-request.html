@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BloodFlow - Enhanced Blood Request Form</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style type="text/tailwindcss">
+        :root {
+            --primary: #9b2226;
+            --primary-hover: #ae2012;
+            --surface: #ffffff;
+            --background: #f8fafc;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background);
+            color: var(--text-main);
+        }
+        .urgency-btn input:checked + label {
+            box-shadow: 0 0 0 2px white, 0 0 0 4px currentColor;
+        }
+</style>
+</head>
+<body class="flex min-h-screen">
+<aside class="w-64 bg-white border-r border-[var(--border)] flex flex-col fixed h-full">
+<div class="p-6 border-b border-[var(--border)]">
+<div class="flex items-center gap-2 text-[var(--primary)] font-bold text-xl">
+<span class="material-symbols-outlined text-3xl">bloodtype</span>
+<span>BloodFlow</span>
+</div>
+</div>
+<nav class="flex-1 p-4 space-y-1">
+<a class="flex items-center gap-3 p-3 rounded-lg text-[var(--text-muted)] hover:bg-gray-50 transition-colors" href="admin.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-medium text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 p-3 rounded-lg bg-red-50 text-[var(--primary)] font-semibold" href="submit-request.html">
+<span class="material-symbols-outlined">add_box</span>
+<span class="text-sm">Submit Request</span>
+</a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-[var(--text-muted)] hover:bg-gray-50 transition-colors" href="requests.html">
+<span class="material-symbols-outlined">history</span>
+<span class="font-medium text-sm">Order History</span>
+</a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-[var(--text-muted)] hover:bg-gray-50 transition-colors" href="inventory.html">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-medium text-sm">Inventory Management</span>
+</a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-[var(--text-muted)] hover:bg-gray-50 transition-colors" href="reports.html">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-medium text-sm">Reports</span>
+</a>
+</nav>
+<div class="p-4 border-t border-[var(--border)]">
+<div class="flex items-center gap-3 p-2">
+<img alt="User profile" class="w-10 h-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfF4Eo24BYFxKRuRdWWpa-5mVMWi6Cr5eLGfDWGRj6Afyh4rHqvPGTzbK-xHKDIVzcnMIyEgbznCekKWgdhf-Nk1TqPtExYkrkqYnpXluEs-DfOfVr2Xf4aX-0SDqzojO6-zU7NTNz89zllzakhe1u_xCfEuMAeMRjzoRf_-p-onFvaWlo5jewra2uqekfmQvMWxT0EkSoRtTgFD6jArCsXdt7UWsjfzSRiLrmXsvnFYh2DWOTf44jMtY3cfk-Hc5GveaiBkhGDvy7"/>
+<div class="overflow-hidden">
+<p class="text-xs font-semibold truncate">Dr. Sarah Jenkins</p>
+<p class="text-[10px] text-[var(--text-muted)] truncate">Chief Medical Officer</p>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-1 ml-64 p-8">
+<header class="flex justify-between items-center mb-8">
+<div>
+<h1 class="text-2xl font-bold text-gray-900">Submit Blood Request</h1>
+<p class="text-sm text-[var(--text-muted)] mt-1">Order blood components for emergency or scheduled procedures.</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-[var(--text-muted)] hover:bg-white rounded-full transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+</button>
+<div class="h-8 w-px bg-gray-200"></div>
+<div class="text-right">
+<p class="text-xs font-medium">St. Jude Medical Center</p>
+<p class="text-[10px] text-[var(--text-muted)]">ICU Ward A</p>
+</div>
+</div>
+</header>
+<div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-sm border border-[var(--border)] overflow-hidden flex flex-col lg:flex-row">
+<div class="flex-1 p-8 lg:border-r border-[var(--border)]">
+<form class="space-y-6">
+<div class="grid grid-cols-2 gap-6">
+<div class="col-span-2 sm:col-span-1">
+<label class="block text-sm font-semibold text-gray-700 mb-2">Blood Group</label>
+<select class="w-full rounded-lg border-[var(--border)] text-sm focus:ring-[var(--primary)] focus:border-[var(--primary)] bg-gray-50">
+<option>Select blood group</option>
+<option value="O_NEG">O Negative (O-)</option>
+<option value="O_POS">O Positive (O+)</option>
+<option value="A_NEG">A Negative (A-)</option>
+<option value="A_POS">A Positive (A+)</option>
+<option value="B_NEG">B Negative (B-)</option>
+<option value="B_POS">B Positive (B+)</option>
+<option value="AB_NEG">AB Negative (AB-)</option>
+<option value="AB_POS">AB Positive (AB+)</option>
+</select>
+</div>
+<div class="col-span-2 sm:col-span-1">
+<label class="block text-sm font-semibold text-gray-700 mb-2">Component</label>
+<select class="w-full rounded-lg border-[var(--border)] text-sm focus:ring-[var(--primary)] focus:border-[var(--primary)] bg-gray-50">
+<option>Select component</option>
+<option value="WHOLE">Whole Blood</option>
+<option value="PRBC">Packed Red Blood Cells</option>
+<option value="FFP">Fresh Frozen Plasma</option>
+<option value="PLT">Platelets</option>
+<option value="CRYO">Cryoprecipitate</option>
+</select>
+<p class="mt-1.5 text-[11px] text-[var(--text-muted)] flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">info</span>
+Storage: 2-6°C for RBC, -18°C for Plasma, 20-24°C for Platelets.
+</p>
+</div>
+<div class="col-span-2 sm:col-span-1">
+<label class="block text-sm font-semibold text-gray-700 mb-2">Quantity (Units)</label>
+<div class="flex h-10">
+<button class="px-4 border border-r-0 border-[var(--border)] rounded-l-lg hover:bg-gray-50 text-gray-600 transition-colors" type="button">-</button>
+<input class="w-full text-center border-[var(--border)] focus:ring-0 focus:border-[var(--border)] text-sm" min="1" type="number" value="1"/>
+<button class="px-4 border border-l-0 border-[var(--border)] rounded-r-lg hover:bg-gray-50 text-gray-600 transition-colors" type="button">+</button>
+</div>
+</div>
+<div class="col-span-2 sm:col-span-1">
+<label class="block text-sm font-semibold text-gray-700 mb-2">Patient Reference ID</label>
+<input class="w-full rounded-lg border-[var(--border)] text-sm focus:ring-[var(--primary)] focus:border-[var(--primary)] bg-gray-50 placeholder:text-gray-400" placeholder="e.g. PAT-99210" type="text"/>
+</div>
+</div>
+<div>
+<label class="block text-sm font-semibold text-gray-700 mb-3">Urgency Level</label>
+<div class="grid grid-cols-3 gap-3">
+<div class="urgency-btn relative">
+<input checked="" class="sr-only" id="low" name="urgency" type="radio"/>
+<label class="flex flex-col items-center justify-center p-3 border border-[var(--border)] rounded-xl cursor-pointer hover:bg-green-50 text-green-700 transition-all" for="low">
+<span class="material-symbols-outlined text-xl mb-1">eco</span>
+<span class="text-xs font-semibold uppercase tracking-wider">Low</span>
+<span class="text-[10px] opacity-75 mt-0.5">24h Response</span>
+</label>
+</div>
+<div class="urgency-btn relative">
+<input class="sr-only" id="medium" name="urgency" type="radio"/>
+<label class="flex flex-col items-center justify-center p-3 border border-[var(--border)] rounded-xl cursor-pointer hover:bg-amber-50 text-amber-600 transition-all" for="medium">
+<span class="material-symbols-outlined text-xl mb-1">warning</span>
+<span class="text-xs font-semibold uppercase tracking-wider">Medium</span>
+<span class="text-[10px] opacity-75 mt-0.5">4-6h Response</span>
+</label>
+</div>
+<div class="urgency-btn relative">
+<input class="sr-only" id="high" name="urgency" type="radio"/>
+<label class="flex flex-col items-center justify-center p-3 border border-[var(--border)] rounded-xl cursor-pointer hover:bg-red-50 text-red-700 transition-all" for="high">
+<span class="material-symbols-outlined text-xl mb-1">bolt</span>
+<span class="text-xs font-semibold uppercase tracking-wider">High</span>
+<span class="text-[10px] opacity-75 mt-0.5">Emergency</span>
+</label>
+</div>
+</div>
+</div>
+<div>
+<label class="block text-sm font-semibold text-gray-700 mb-2">Clinical Indication (Optional)</label>
+<textarea class="w-full rounded-lg border-[var(--border)] text-sm focus:ring-[var(--primary)] focus:border-[var(--primary)] bg-gray-50 resize-none" placeholder="Provide any additional clinical details..." rows="3"></textarea>
+</div>
+<div class="pt-2">
+<button class="w-full bg-[var(--primary)] text-white py-3.5 rounded-xl font-semibold flex items-center justify-center gap-3 shadow-md hover:bg-[var(--primary-hover)] transition-all active:scale-[0.98]" type="submit">
+<span>Submit Blood Request</span>
+</button>
+<p class="text-[10px] text-center text-[var(--text-muted)] mt-3 italic">Authorized electronic signature: Dr. Sarah Jenkins (Verified)</p>
+</div>
+</form>
+</div>
+<div class="w-full lg:w-80 bg-gray-50 p-8">
+<h3 class="text-sm font-bold text-gray-900 uppercase tracking-wider mb-6">Request Summary</h3>
+<div class="space-y-6">
+<div class="bg-white p-4 rounded-xl border border-[var(--border)] shadow-sm">
+<div class="flex items-center gap-3 mb-4 pb-4 border-b border-gray-100">
+<div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center text-[var(--primary)]">
+<span class="text-xl font-bold">O-</span>
+</div>
+<div>
+<p class="text-xs text-[var(--text-muted)]">Blood Group</p>
+<p class="text-sm font-bold">O Negative</p>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-center text-sm">
+<span class="text-[var(--text-muted)]">Component:</span>
+<span class="font-medium">Red Blood Cells</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-[var(--text-muted)]">Units Requested:</span>
+<span class="font-medium">2 Units</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-[var(--text-muted)]">Urgency:</span>
+<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-green-100 text-green-700 uppercase">Low</span>
+</div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex items-center gap-2 text-xs text-[var(--text-muted)]">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span>Est. Delivery: Today, 4:00 PM</span>
+</div>
+<div class="flex items-center gap-2 text-xs text-[var(--text-muted)]">
+<span class="material-symbols-outlined text-sm">local_shipping</span>
+<span>Logistics: Urgent Courier</span>
+</div>
+<div class="flex items-center gap-2 text-xs text-[var(--text-muted)]">
+<span class="material-symbols-outlined text-sm">verified_user</span>
+<span>Inventory Status: <span class="text-green-600 font-medium">In Stock</span></span>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-gray-200">
+<div class="p-3 bg-blue-50 rounded-lg text-blue-800 flex gap-3">
+<span class="material-symbols-outlined text-lg">lightbulb</span>
+<p class="text-[11px] leading-relaxed">
+<span class="font-bold block mb-0.5">Note:</span>
+Ensure cross-matching protocols are followed upon delivery to the ICU.
+</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

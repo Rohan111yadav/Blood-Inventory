@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Blood Inventory Management | BloodFlow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#A0242D",
+              "background-light": "#F8FAFC",
+              "background-dark": "#0F172A",
+            },
+            fontFamily: {
+              display: ["Plus Jakarta Sans", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "12px",
+            },
+          },
+        },
+      };
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-100 min-h-screen flex">
+<aside class="w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex-shrink-0 flex flex-col hidden lg:flex">
+<div class="p-6 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white">
+<span class="material-icons-outlined">water_drop</span>
+</div>
+<div>
+<h1 class="font-bold text-xl tracking-tight leading-none text-slate-900 dark:text-white">BloodFlow</h1>
+<p class="text-[10px] text-slate-500 uppercase tracking-widest mt-1">Medical Portal</p>
+</div>
+</div>
+<nav class="flex-1 px-4 py-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-icons-outlined text-xl">grid_view</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-primary/10 text-primary rounded-lg transition-colors" href="#">
+<span class="material-icons-outlined text-xl">inventory_2</span>
+<span class="font-medium">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-icons-outlined text-xl">local_shipping</span>
+<span class="font-medium">Deliveries</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-icons-outlined text-xl">person_search</span>
+<span class="font-medium">Donors</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-icons-outlined text-xl">bar_chart</span>
+<span class="font-medium">Reports</span>
+</a>
+</nav>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-icons-outlined text-xl">settings</span>
+<span class="font-medium">Settings</span>
+</a>
+</div>
+</aside>
+<main class="flex-1 flex flex-col h-screen overflow-hidden">
+<header class="h-16 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between px-8 flex-shrink-0">
+<div class="flex items-center gap-4">
+<h2 class="text-xl font-bold text-slate-900 dark:text-white">Blood Inventory</h2>
+<div class="h-4 w-px bg-slate-200 dark:bg-slate-700 mx-2"></div>
+<nav class="text-sm text-slate-500">
+<ol class="flex gap-2">
+<li><a class="hover:text-primary" href="#">Portal</a></li>
+<li>/</li>
+<li class="font-semibold text-slate-800 dark:text-slate-200">Inventory Management</li>
+</ol>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<button class="relative text-slate-500 hover:text-primary transition-colors">
+<span class="material-icons-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-primary border-2 border-white dark:border-slate-900 rounded-full"></span>
+</button>
+<div class="flex items-center gap-3 border-l border-slate-200 dark:border-slate-800 pl-6">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-semibold dark:text-white leading-none">Dr. Sarah Jenkins</p>
+<p class="text-xs text-slate-500 mt-1">St. Mary's General</p>
+</div>
+<img alt="Doctor profile" class="w-9 h-9 rounded-full object-cover border border-slate-200 dark:border-slate-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4RascMSf2KQDrQdBsFBpg14ng6cQ0kox1vEvqmaYqVUXhuqGJlyeVBwPdm8ArVpu1i67mwwUPN_eAKmUtYqu5hhLiCF2FEz5qlVhF7G-D-3ec0q9IRGv3KPR_5AWJlJAFLlpzHIBviYjGvP3B-l6d3PHFbNEzQEz0Skfp5-dR7OZic4Gw3Q7YdiWQClaisxnqad3OowSQv6HGQzLuc1huUI66PQSNO1D_6fZvoyLcB8PpjKUsBJqG7UjuSochK3mESW3zGJ2_waBA"/>
+</div>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto p-8 scrollbar-hide">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-blue-50 dark:bg-blue-900/20 text-blue-600 rounded-lg">
+<span class="material-icons-outlined">opacity</span>
+</div>
+<span class="text-xs font-semibold text-green-500 bg-green-50 dark:bg-green-900/20 px-2 py-1 rounded">+4.2%</span>
+</div>
+<p class="text-slate-500 text-sm font-medium">Total Blood Units</p>
+<h3 class="text-2xl font-bold mt-1 text-slate-900 dark:text-white">1,284</h3>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-amber-50 dark:bg-amber-900/20 text-amber-600 rounded-lg">
+<span class="material-icons-outlined">timer</span>
+</div>
+</div>
+<p class="text-slate-500 text-sm font-medium">Expiring Soon (48h)</p>
+<h3 class="text-2xl font-bold mt-1 text-slate-900 dark:text-white">42</h3>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-rose-50 dark:bg-rose-900/20 text-rose-600 rounded-lg">
+<span class="material-icons-outlined">warning</span>
+</div>
+</div>
+<p class="text-slate-500 text-sm font-medium">Critical Low Stock</p>
+<h3 class="text-2xl font-bold mt-1 text-slate-900 dark:text-white">O-, AB-</h3>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 rounded-lg">
+<span class="material-icons-outlined">task_alt</span>
+</div>
+</div>
+<p class="text-slate-500 text-sm font-medium">Ready for Delivery</p>
+<h3 class="text-2xl font-bold mt-1 text-slate-900 dark:text-white">12</h3>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+<div class="p-6 border-b border-slate-100 dark:border-slate-800 flex flex-col md:flex-row gap-4 items-center justify-between">
+<div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
+<div class="relative w-full md:w-64">
+<span class="material-icons-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="w-full pl-10 pr-4 py-2 text-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 rounded-lg focus:ring-primary focus:border-primary dark:text-white" placeholder="Search Unit ID..." type="text"/>
+</div>
+<select class="text-sm border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 rounded-lg focus:ring-primary focus:border-primary dark:text-white">
+<option>All Blood Groups</option>
+<option>A+</option>
+<option>A-</option>
+<option>B+</option>
+<option>O-</option>
+</select>
+<select class="text-sm border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 rounded-lg focus:ring-primary focus:border-primary dark:text-white">
+<option>All Components</option>
+<option>Whole Blood</option>
+<option>Platelets</option>
+<option>Plasma</option>
+</select>
+<select class="text-sm border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 rounded-lg focus:ring-primary focus:border-primary dark:text-white">
+<option>All Status</option>
+<option>Available</option>
+<option>Reserved</option>
+<option>Expiring Soon</option>
+</select>
+</div>
+<button class="w-full md:w-auto bg-primary hover:bg-red-800 text-white px-5 py-2.5 rounded-lg flex items-center justify-center gap-2 font-semibold transition-all shadow-lg shadow-primary/20">
+<span class="material-icons-outlined text-xl">add_circle</span>
+                        Add New Unit
+                    </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-100 dark:border-slate-800">
+<tr>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Unit ID</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Blood Group</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Component</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Expiry Date</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Location</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4 font-mono text-sm text-slate-900 dark:text-slate-200 font-medium">#B2409-AF</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-8 h-8 rounded-lg bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 flex items-center justify-center font-bold">O-</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Whole Blood</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Oct 24, 2023</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Section A, Tray 4</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-400">
+                                        Available
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1 hover:text-primary transition-colors"><span class="material-icons-outlined text-lg">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4 font-mono text-sm text-slate-900 dark:text-slate-200 font-medium">#B2410-X1</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-8 h-8 rounded-lg bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 flex items-center justify-center font-bold">A+</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Platelets</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Oct 20, 2023</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Section B, Tray 2</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-400">
+                                        Reserved
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1 hover:text-primary transition-colors"><span class="material-icons-outlined text-lg">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4 font-mono text-sm text-slate-900 dark:text-slate-200 font-medium">#B2412-ZY</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-8 h-8 rounded-lg bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 flex items-center justify-center font-bold">O-</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Plasma</td>
+<td class="px-6 py-4 text-sm text-red-500 font-semibold">Oct 18, 2023</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Section A, Tray 1</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 dark:bg-orange-900/30 text-orange-800 dark:text-orange-400">
+                                        Expiring Soon
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1 hover:text-primary transition-colors"><span class="material-icons-outlined text-lg">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4 font-mono text-sm text-slate-900 dark:text-slate-200 font-medium">#B2415-LQ</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-8 h-8 rounded-lg bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 flex items-center justify-center font-bold">AB-</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Whole Blood</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Nov 02, 2023</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Section C, Tray 5</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-rose-100 dark:bg-rose-900/30 text-rose-800 dark:text-rose-400">
+                                        Low Stock
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1 hover:text-primary transition-colors"><span class="material-icons-outlined text-lg">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4 font-mono text-sm text-slate-900 dark:text-slate-200 font-medium">#B2422-MM</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-8 h-8 rounded-lg bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 flex items-center justify-center font-bold">B+</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Whole Blood</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Nov 15, 2023</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Section B, Tray 8</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-400">
+                                        Available
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1 hover:text-primary transition-colors"><span class="material-icons-outlined text-lg">more_vert</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/50 flex items-center justify-between border-t border-slate-100 dark:border-slate-800">
+<p class="text-sm text-slate-500">Showing <span class="font-medium">1-10</span> of <span class="font-medium">248</span> units</p>
+<div class="flex gap-2">
+<button class="p-2 border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 transition-colors disabled:opacity-50" disabled="">
+<span class="material-icons-outlined text-lg">chevron_left</span>
+</button>
+<button class="px-3 py-1 bg-primary text-white rounded-lg text-sm font-semibold">1</button>
+<button class="px-3 py-1 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg text-sm text-slate-600 dark:text-slate-400">2</button>
+<button class="px-3 py-1 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg text-sm text-slate-600 dark:text-slate-400">3</button>
+<button class="p-2 border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 transition-colors">
+<span class="material-icons-outlined text-lg">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<footer class="h-10 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-8 flex items-center justify-between flex-shrink-0">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<p class="text-[10px] text-slate-500 uppercase tracking-widest font-medium">All Systems Operational</p>
+</div>
+<p class="text-[10px] text-slate-400 font-medium">BloodFlow Inventory &amp; Emergency Delivery System v2.4.0</p>
+</footer>
+</main>
+<button class="fixed bottom-12 right-6 w-12 h-12 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform z-50" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-icons-outlined">dark_mode</span>
+</button>
+
+<script src="app.js"></script>
+</body></html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Audit Logs - BloodFlow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#A12833",
+              "background-light": "#F9FAFB",
+              "background-dark": "#111827",
+            },
+            fontFamily: {
+              display: ["Inter", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.5rem",
+            },
+          },
+        },
+      };
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 transition-colors duration-200">
+<div class="flex h-screen overflow-hidden">
+<aside class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex-shrink-0 hidden md:flex flex-col">
+<div class="p-6 flex items-center space-x-3">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-icons-outlined text-white">bloodtype</span>
+</div>
+<div>
+<h1 class="font-bold text-xl tracking-tight text-slate-900 dark:text-white leading-none">BloodFlow</h1>
+<p class="text-[10px] text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wider font-semibold">Coordination System</p>
+</div>
+</div>
+<nav class="mt-6 px-4 flex-1 space-y-1">
+<a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-icons-outlined text-[22px]">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-icons-outlined text-[22px]">inventory_2</span>
+<span class="font-medium">Blood Inventory</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-icons-outlined text-[22px]">local_shipping</span>
+<span class="font-medium">Emergency Delivery</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-icons-outlined text-[22px]">assessment</span>
+<span class="font-medium">Reports</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-lg bg-primary/10 text-primary dark:bg-primary/20 border-l-4 border-primary transition-colors" href="#">
+<span class="material-icons-outlined text-[22px]">history_edu</span>
+<span class="font-medium">Audit Logs</span>
+</a>
+</nav>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<button class="w-full flex items-center justify-center space-x-2 px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-icons-outlined text-sm">dark_mode</span>
+<span class="text-sm font-medium">Switch Theme</span>
+</button>
+</div>
+</aside>
+<main class="flex-1 flex flex-col min-w-0 overflow-auto">
+<header class="h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-8 sticky top-0 z-10">
+<div class="flex items-center space-x-4">
+<h2 class="text-lg font-semibold text-slate-800 dark:text-white">Security & Audit</h2>
+</div>
+<div class="flex items-center space-x-6">
+<div class="relative hidden sm:block">
+<span class="material-icons-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">search</span>
+<input class="pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-full text-sm focus:ring-2 focus:ring-primary w-64 text-slate-900 dark:text-slate-100" placeholder="Search event logs..." type="text"/>
+</div>
+<div class="flex items-center space-x-3">
+<div class="text-right hidden lg:block">
+<p class="text-sm font-semibold leading-none">Dr. Sarah Jenkins</p>
+<p class="text-xs text-slate-500 mt-1">Administrator</p>
+</div>
+<img alt="User Profile" class="w-10 h-10 rounded-full border-2 border-slate-100 dark:border-slate-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdtasKCO5xzdFzHizq6Bqu62f0SvoUAwyoR0-Dl04h2L_tM4mxkYCVE1iimJcA9mULGsv9eVIERHWSeBZZ-qImSQfpEMulw_tmVDsYUc9nSQN2iZpf-jGp04VLMYtrBNlsb9RyCPk1y6aZzALPIl1FrcfIuSL5-jxxYypYdBqyjndVEAQqfxsnkzItX0xl7DH-NaZCbi8noDUMqT0PiNMHOPF5Nyg8_ivWZyntaBs8YFYkSR3fHonluX80blxSQ3KHHH_Uvx_8O-ed"/>
+</div>
+</div>
+</header>
+<div class="p-8">
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
+<div>
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white">System Audit Logs</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-1">Immutable chronological record of system events, logins, and data modifications.</p>
+</div>
+<button class="flex items-center space-x-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 px-5 py-2.5 rounded-lg font-semibold transition-all shadow-sm">
+<span class="material-icons-outlined text-[20px]">file_download</span>
+<span>Export CSV</span>
+</button>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 uppercase text-[11px] font-bold tracking-wider">
+<th class="px-6 py-4">Timestamp</th>
+<th class="px-6 py-4">Event / Action</th>
+<th class="px-6 py-4">Actor</th>
+<th class="px-6 py-4">IP Address</th>
+<th class="px-6 py-4 text-right">Details</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-mono text-sm">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+<td class="px-6 py-4 text-slate-500 dark:text-slate-400">2023-10-24 14:32:01</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center space-x-1.5">
+<span class="w-2 h-2 rounded-full bg-blue-500"></span>
+<span class="text-slate-800 dark:text-slate-200">USER_LOGIN_SUCCESS</span>
+</span>
+</td>
+<td class="px-6 py-4 font-sans font-medium text-slate-600 dark:text-slate-300">Dr. Sarah Jenkins</td>
+<td class="px-6 py-4 text-slate-500 dark:text-slate-400">192.168.1.45</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:text-primary/80 font-sans text-xs underline">View</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors bg-red-50/50 dark:bg-red-900/10">
+<td class="px-6 py-4 text-slate-500 dark:text-slate-400">2023-10-24 14:15:22</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center space-x-1.5">
+<span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+<span class="text-red-700 dark:text-red-400 font-bold">EMERGENCY_REQUEST_CREATED</span>
+</span>
+</td>
+<td class="px-6 py-4 font-sans font-medium text-slate-600 dark:text-slate-300">City General Hospital</td>
+<td class="px-6 py-4 text-slate-500 dark:text-slate-400">203.0.113.89</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:text-primary/80 font-sans text-xs underline">View</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+<td class="px-6 py-4 text-slate-500 dark:text-slate-400">2023-10-24 13:42:15</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center space-x-1.5">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="text-slate-800 dark:text-slate-200">INVENTORY_UNIT_ADDED</span>
+</span>
+</td>
+<td class="px-6 py-4 font-sans font-medium text-slate-600 dark:text-slate-300">System API</td>
+<td class="px-6 py-4 text-slate-500 dark:text-slate-400">10.0.0.5 (Internal)</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:text-primary/80 font-sans text-xs underline">View</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+<td class="px-6 py-4 text-slate-500 dark:text-slate-400">2023-10-24 13:30:05</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center space-x-1.5">
+<span class="w-2 h-2 rounded-full bg-orange-500"></span>
+<span class="text-slate-800 dark:text-slate-200">SETTINGS_MODIFIED</span>
+</span>
+</td>
+<td class="px-6 py-4 font-sans font-medium text-slate-600 dark:text-slate-300">Dr. Sarah Jenkins</td>
+<td class="px-6 py-4 text-slate-500 dark:text-slate-400">192.168.1.45</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:text-primary/80 font-sans text-xs underline">View</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+<td class="px-6 py-4 text-slate-500 dark:text-slate-400">2023-10-24 11:05:59</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center space-x-1.5">
+<span class="w-2 h-2 rounded-full bg-purple-500"></span>
+<span class="text-slate-800 dark:text-slate-200">DELIVERY_DISPATCHED</span>
+</span>
+</td>
+<td class="px-6 py-4 font-sans font-medium text-slate-600 dark:text-slate-300">Driver Auth UUID-9X</td>
+<td class="px-6 py-4 text-slate-500 dark:text-slate-400">198.51.100.22</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:text-primary/80 font-sans text-xs underline">View</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="mt-8 text-center pb-8 border-t border-slate-200 dark:border-slate-800 pt-8">
+<p class="text-xs text-slate-400 dark:text-slate-500 uppercase tracking-widest font-medium text-sans">Blood Inventory &amp; Emergency Delivery System • BloodFlow © 2024</p>
+</div>
+</main>
+</div>
+<div class="md:hidden fixed bottom-6 right-6">
+<button class="bg-primary text-white w-14 h-14 rounded-full shadow-lg shadow-primary/40 flex items-center justify-center">
+<span class="material-icons-outlined">menu</span>
+</button>
+</div>
+
+<script src="app.js"></script>
+</body></html>

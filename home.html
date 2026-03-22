@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BloodFlow - Blood Inventory &amp; Emergency Delivery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#a1232e",
+                        "background-light": "#f8fafc",
+                        "background-dark": "#0f172a",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                    },
+                },
+            },
+        };
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(161, 35, 46, 0.05) 0%, rgba(255, 255, 255, 0) 100%);
+        }
+        .dark .hero-gradient {
+            background: linear-gradient(135deg, rgba(161, 35, 46, 0.1) 0%, rgba(15, 23, 42, 0) 100%);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<nav class="sticky top-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between h-16 items-center">
+<div class="flex items-center gap-2">
+<div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-icons-outlined text-white text-2xl">water_drop</span>
+</div>
+<div>
+<span class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">BloodFlow</span>
+<p class="text-[10px] uppercase tracking-widest text-primary font-semibold leading-none">Donate &amp; Save Lives</p>
+</div>
+</div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary transition-colors" href="#">Inventory</a>
+<a class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary transition-colors" href="#">Emergency Requests</a>
+<button class="bg-primary hover:bg-red-800 text-white px-5 py-2 rounded-full text-sm font-semibold transition-all shadow-md shadow-primary/10">
+                        Log In
+                    </button>
+<button class="p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-icons-outlined text-sm">dark_mode</span>
+</button>
+</div>
+</div>
+</div>
+</nav>
+<main>
+<div class="hero-gradient relative overflow-hidden py-16 lg:py-24">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid lg:grid-cols-2 gap-12 items-center">
+<div>
+<h1 class="text-4xl lg:text-6xl font-extrabold text-slate-900 dark:text-white leading-tight mb-6">
+                            Blood Inventory &amp; <br/>
+<span class="text-primary italic">Emergency Delivery</span> <br/>
+                            Coordination System
+                        </h1>
+<p class="text-lg text-slate-600 dark:text-slate-400 mb-8 max-w-xl">
+                            A unified platform for medical professionals and organizations to manage critical blood supplies and coordinate rapid response for life-saving deliveries.
+                        </p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-primary hover:bg-red-800 text-white px-8 py-4 rounded-xl font-bold text-lg flex items-center gap-2 transition-transform active:scale-95 shadow-xl shadow-primary/20">
+<span class="material-icons-outlined">add_alert</span>
+                                Create Emergency Request
+                            </button>
+<button class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 px-8 py-4 rounded-xl font-bold text-lg hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+                                View Dashboard
+                            </button>
+</div>
+</div>
+<div class="relative">
+<div class="absolute -top-10 -left-10 w-64 h-64 bg-primary/10 rounded-full blur-3xl"></div>
+<div class="relative bg-white dark:bg-slate-800 p-4 rounded-3xl shadow-2xl border border-slate-100 dark:border-slate-700">
+<img alt="Medical professional with blood inventory management system" class="rounded-2xl w-full object-cover h-[400px]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKNnrOiPT5DsS1XJpP-iIT1osawzHfTXHEVVR5Eo4h-CLvzWzUj84l5dd1RpLXqhAlYnXS61DxOrEr4ny7fmu9h-25-e93DNHt9C-yhRtkGIREnyeet-beq2urT3aOoeBv6GKCxG7SaBc4ueKdJS4oDXu3E5INzcAlhc7u7memJrqV1d4jpUQ4JLqIKxR-iKmQyi_8QDAx2rewcjrnxOyqbBPnwqQ9CF_Ip27UqLn9VbJfOGJKoqwjDV4uxb-okEiiPpizygaKihXI"/>
+<div class="absolute -bottom-6 -right-6 bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-xl border border-slate-50 dark:border-slate-800 flex items-center gap-4">
+<div class="p-3 bg-red-50 dark:bg-red-900/30 rounded-full">
+<span class="material-icons-outlined text-primary text-3xl">local_shipping</span>
+</div>
+<div>
+<p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Fastest Delivery</p>
+<p class="text-xl font-bold text-slate-900 dark:text-white">12 mins avg.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<section class="py-12 bg-white dark:bg-slate-900">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="bg-slate-50 dark:bg-slate-800/50 p-8 rounded-3xl border border-slate-100 dark:border-slate-800 group hover:border-primary/30 transition-all duration-300">
+<div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center mb-6 text-blue-600 dark:text-blue-400 group-hover:scale-110 transition-transform">
+<span class="material-icons-outlined">account_balance</span>
+</div>
+<h3 class="text-slate-500 dark:text-slate-400 font-medium text-sm mb-1">Total Blood Banks</h3>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-bold text-slate-900 dark:text-white">142</span>
+<span class="text-green-500 text-sm font-semibold">+4 this month</span>
+</div>
+</div>
+<div class="bg-slate-50 dark:bg-slate-800/50 p-8 rounded-3xl border border-slate-100 dark:border-slate-800 group hover:border-primary/30 transition-all duration-300">
+<div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform">
+<span class="material-icons-outlined">notification_important</span>
+</div>
+<h3 class="text-slate-500 dark:text-slate-400 font-medium text-sm mb-1">Active Requests</h3>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-bold text-slate-900 dark:text-white">28</span>
+<span class="text-primary text-sm font-semibold">12 Urgent</span>
+</div>
+</div>
+<div class="bg-slate-50 dark:bg-slate-800/50 p-8 rounded-3xl border border-slate-100 dark:border-slate-800 group hover:border-primary/30 transition-all duration-300">
+<div class="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-xl flex items-center justify-center mb-6 text-green-600 dark:text-green-400 group-hover:scale-110 transition-transform">
+<span class="material-icons-outlined">inventory_2</span>
+</div>
+<h3 class="text-slate-500 dark:text-slate-400 font-medium text-sm mb-1">Units Available Today</h3>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-bold text-slate-900 dark:text-white">3,850</span>
+<span class="text-slate-400 text-sm font-normal">across all types</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-20 border-t border-slate-100 dark:border-slate-800">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="bg-primary rounded-[3rem] p-12 lg:p-20 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-1/3 h-full opacity-10">
+<span class="material-icons-outlined text-[300px] -mr-20 -mt-10">water_drop</span>
+</div>
+<div class="relative z-10 max-w-2xl">
+<h2 class="text-3xl lg:text-5xl font-bold text-white mb-6">Empowering healthcare with real-time blood logistics.</h2>
+<p class="text-red-100 text-lg mb-10">Join the network of over 500 hospitals and blood centers using BloodFlow to streamline emergency coordination and save precious time.</p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-white text-primary px-8 py-4 rounded-xl font-bold text-lg hover:bg-red-50 transition-colors">Register Hospital</button>
+<button class="bg-primary border-2 border-white/30 text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-white/10 transition-colors">Learn More</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 py-12">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+<span class="material-icons-outlined text-white text-lg">water_drop</span>
+</div>
+<span class="text-lg font-bold text-slate-900 dark:text-white tracking-tight">BloodFlow</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">
+                    Blood Inventory &amp; Emergency Delivery System © 2024
+                </p>
+<div class="flex gap-6">
+<a class="text-slate-400 hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="text-slate-400 hover:text-primary transition-colors" href="#">Terms</a>
+<a class="text-slate-400 hover:text-primary transition-colors" href="#">Contact</a>
+</div>
+</div>
+</div>
+</footer>
+
+<script src="app.js"></script>
+</body></html>
